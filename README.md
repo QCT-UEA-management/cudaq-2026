@@ -20,3 +20,12 @@ This repository contains the hands-on labs and scripts for the **CUDA-Q Hybrid Q
 
 Participants will learn to develop, optimize, and scale hybrid applications using **CUDA-Q**, specifically tailored for execution on high-performance computing (HPC) environments like LRZ.
 
+
+## About This Training
+
+This training has been prepared by **Mario Hernandez Vera** and **Tobias Bauer** from the **Quantum Computing and Technologies (QCT)** team at **Leibniz Supercomputing Centre (LRZ)**.
+
+We welcome questions, feedback, and contributions. Feel free to reach out to us via email:
+
+- 📧 Mario Hernandez Vera — [Mario.HernandezVera@lrz.de](mailto:Mario.HernandezVera@lrz.de)  
+- 📧 Tobias Bauer — [Tobias.Bauer@lrz.de](mailto:Tobias.Bauer@lrz.de)
