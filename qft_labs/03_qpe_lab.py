@@ -41,16 +41,17 @@ def qpe(precision_qubits: int, target_phase: float):
 if __name__ == "__main__":
 
     # Example 1. Let's try to estimate phi
-    phi = 1/2
+    # Note that 1/3 = 0.333333333 ...
+    phi = 1/3 
     test_phase = 2 * np.pi * (phi) 
 
     # Define number of qubits in register A. 
     # In this implementation, register B where the initial 
     # eigenfunciton is encoded has one qubit. 
-    t = 4  # 4 bits of precision
+    t = 8  #  bits of precision
     
     # Run the simulation
-    result = cudaq.sample(qpe, t, test_phase)
+    result = cudaq.sample(qpe, t, test_phase, shots_count = 10)
     
     print("\nMeasurement Results:")
     print(result)
