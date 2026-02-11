@@ -1,0 +1,12 @@
+[project]
+name = "cudaq-tensor"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "cudaq>=0.13.0",
+    "matplotlib>=3.10.8",
+    "numpy>=2.3.5",
+    "nvidia-ml-py3>=7.352.0",
+]
