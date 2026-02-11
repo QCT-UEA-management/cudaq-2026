@@ -60,9 +60,6 @@ if __name__ == "__main__":
     
     print(f"Running QPE with {t_bits} counting bits...")
 
-    #print(cudaq.draw(generalized_qpe, t_bits, n_bits, 
-    #                      prepare_multi_qubit_state, multi_qubit_unitary))
-
     result = cudaq.sample(generalized_qpe, t_bits, n_bits, 
                           prepare_multi_qubit_state, multi_qubit_unitary)
     
@@ -70,6 +67,5 @@ if __name__ == "__main__":
     
     # Validation
     most_prob = result.most_probable()
-    # T-gate on |1> is 1/8 phase. Two T-gates on |11> is 1/8 + 1/8 = 1/4 (0.25)
     print(f"Most probable bitstring: {most_prob}")
     print(f"Estimated phase: {int(most_prob, 2) / (2**t_bits)}")

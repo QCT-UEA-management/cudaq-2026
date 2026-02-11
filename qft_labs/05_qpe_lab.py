@@ -10,30 +10,23 @@ from typing import Callable
 # Pyscf reference
 import pyscf
 from pyscf import gto, scf, fci
-
-# 1. Define the molecule
 mol = gto.Mole()
 mol.unit = 'A'
 mol.atom = [('H', (0., 0., 0.)), ('H', (0., 0., 0.74))]
 mol.basis = 'sto-3g'  # A minimal basis set
 mol.build()
-
-# 2. Nuclear Repulsion Energy
 nuc_energy = mol.energy_nuc()
-
-# 3. Hartree-Fock (HF) Calculation
 mf = scf.RHF(mol)
 hf_energy = mf.kernel()
-
-# 4. Full Configuration Interaction (FCI) Calculation
 cisolver = fci.FCI(mf)
 fci_energy = cisolver.kernel()[0]
-
 print("-" * 30)
 print(f"Nuclear Repulsion Energy: {nuc_energy:.10f} a.u.")
 print(f"Total HF Energy:          {hf_energy:.10f} a.u.")
 print(f"Total FCI Energy:         {fci_energy:.10f} a.u.")
 print(f"Correlation Energy:       {(fci_energy - hf_energy):.10f} a.u.")
+
+
 
 
 @cudaq.kernel
@@ -54,14 +47,16 @@ def evolution(qubits: cudaq.qview, coeffs: list[float], paulis: list[cudaq.pauli
 @cudaq.kernel
 def generalized_qpe(t: int, n: int, 
                     coeffs: list[float], 
-                    paulis: list[cudaq.pauli_word]):
+                    paulis: list[cudaq.pauli_word], 
+                    state_prep: Callable[[cudaq.qview], None]):
     
     q = cudaq.qvector(t + n)
     counting_reg = q.front(t)
     state_reg = q.back(n)
     
-    x(state_reg[0])
-    x(state_reg[1])
+    state_prep(state_reg)
+    #x(state_reg[0])
+    #x(state_reg[1])
     #h(state_reg)
     h(counting_reg)
 
@@ -71,6 +66,14 @@ def generalized_qpe(t: int, n: int,
 
     cudaq.adjoint(qft_kernel, counting_reg)
     mz(counting_reg)
+
+
+@cudaq.kernel
+def hf_state_preparation(q: cudaq.qview):
+    # Prepare |1100>
+    x(q[0])
+    x(q[1])
+
 
 def construct_hamiltonian():
     geometry = [('H', (0., 0., 0.)), ('H', (0., 0., 0.74))]
@@ -93,8 +96,7 @@ for term in spin_ham:
 
 t_bits = 12
 n_bits = 4
-
-result = cudaq.sample(generalized_qpe, t_bits, n_bits, h_coeffs, h_words, shots_count=2000)
+result = cudaq.sample(generalized_qpe, t_bits, n_bits, h_coeffs, h_words, hf_state_preparation, shots_count=2000)
 
 # Postprocessing of results 
 counts = result.values()
@@ -102,11 +104,7 @@ total_samples = sum(counts)
 
 energies = []
 probabilities = []
-
 dt = 0.1
-
-#print(f"{'Bitstring':<12} {'Phase':<10} {'Energy (Ha)':<15} {'Probability'}")
-#print("-" * 50)
 
 
 # =========================
@@ -153,7 +151,6 @@ plt.title("QPE Energy Spectrum")
 plt.legend()
 plt.tight_layout()
 plt.savefig('qpe_energies.png', dpi=300)
-
 
 idx_peak = np.argmax(probs_sorted)
 E_peak = energies_sorted[idx_peak]

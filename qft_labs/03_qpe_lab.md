@@ -69,8 +69,3 @@ $$
 * What role do sampling statistics play?
 
 
----
-
-## Key takeaway
-
-Increasing the number of counting qubits `t` increases the phase resolution because QPE outputs an estimate constrained to increments of $1/2^t$. In practice, higher precision often requires more resources (more qubits, deeper circuits), so QPE illustrates a core tradeoff: **accuracy vs cost**.
