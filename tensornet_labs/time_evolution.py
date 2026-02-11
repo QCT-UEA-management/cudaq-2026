@@ -8,6 +8,7 @@ import cudaq
 from cudaq import spin
 from utils import *
 import argparse
+import json
 
 p = argparse.ArgumentParser()
 p.add_argument('-n', '--nqubits', type=int, required=True, help='number of qubits')
