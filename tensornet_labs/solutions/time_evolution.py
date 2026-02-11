@@ -45,26 +45,22 @@ if hamiltonian == "all_to_all":
 
 def time_evolution(nqubits, H, dt, nsteps, method="nvidia"):
 
-    ###
-    ### Construct kernel for initial state preparation
-    ###
-
+    ########################################
+    # --- Construct kernel for initial state preparation ---
     kernel = cudaq.make_kernel()
     qreg = kernel.qalloc(nqubits)
     prepare_initial_state(kernel, nqubits, qreg)
 
-    ###
-    ### Construct kernel for timesteps
-    ###
+    ########################################
+    # --- Construct kernel for timesteps ---
     if method == "tensornet-mps":
         for i in range(nsteps):
             exp_kernel_mps(kernel, nqubits, qreg, H, dt)
     for i in range(nsteps): 
         exp_kernel(kernel, nqubits, qreg, H, dt)
 
-    ###
-    ### Compute expectations
-    ###
+    ################################################################
+    # --- compute expectation and return other benchmark metrics ---
     output = get_expectation(kernel, H, method=method)
     output["nqubits"] = nqubits
     return output
@@ -72,4 +68,4 @@ def time_evolution(nqubits, H, dt, nsteps, method="nvidia"):
 output = time_evolution(nqubits, H, dt, nsteps)
 output["maxbond"] = maxbond
 
-print(json.dumps(output))
+print(json.dumps(output)) # Take care that this is the only printed object, if it is not, json.loads will throw an error. 
