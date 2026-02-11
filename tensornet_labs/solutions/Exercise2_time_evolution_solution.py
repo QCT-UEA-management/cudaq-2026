@@ -4,8 +4,6 @@ import subprocess
 import json
 import utils
 
-ts = []
-maxbonds = [1, 128]
 ########################
 # --- Exercises ---
 # Following exercises can be seen as complimentary, you can use them as a framework to make your own observations. 
@@ -21,8 +19,10 @@ maxbonds = [1, 128]
 # --- Time evolution ---
 maxbonds = [1, 128]
 hamiltonian = "short_range" # Options are short_range, long_range, all_to_all
-
 nqubits = 5
+
+######################################
+# --- Run reference time evolution ---
 method = "qpp-cpu" # Options are tensornet-mps, nvidia, qpp-cpu
 nsteps = 1
 env = None
@@ -43,10 +43,12 @@ completed = subprocess.run(
     check=True
 )
 
-# result: list of printed lines
+# Load and print results from subprocess.run
 reference_data = json.loads(completed.stdout)
 print(reference_data)
 
+#########################################
+# --- Run time evolution for tensornet---
 method = "qpp-cpu"
 for maxbond in maxbonds:
     method = "qpp-cpu" # Options are tensornet-mps, nvidia, qpp-cpu
@@ -68,7 +70,7 @@ for maxbond in maxbonds:
         text=True,
         check=True
     )
-    # result: list of printed lines
+    # Load and print results from subprocess.run
     data = json.loads(completed.stdout)
     print(data)
 
