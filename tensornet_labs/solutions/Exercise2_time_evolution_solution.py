@@ -1,23 +1,26 @@
 import numpy as np
 import os
 import subprocess
+import json
 
 ts = []
 maxbonds = [1, 128]
 ########################
 # --- Exercises ---
-#Modify the following routine, such that:
-#0) Test the boundaries of memory-demand of statevector- and tensornet backend. 
-#1) Compare the runtime of nvidia vs tensornet-mps backend depending on the amount of maxbonds. 
-#2) Observe the effect of maxbonds on the expectation value (The statevector backend will give you the reference value). 
-#3) Observe the effect on runtime of switching to sampling for getting the expectation value. 
-#4) Play around with the different Hamiltonians provided in time_evolution.py or define your own Hamiltonians. 
+# Following exercises can be seen as complimentary, you can use them as a framework to make your own observations. 
+# Most likely you won't have the time to complete all exercises. 
+# Modify the following routine, such that:
+# 0) Test the boundaries of memory-demand of statevector- and tensornet backend. 
+# 1) Compare the runtime of nvidia vs tensornet-mps backend depending on the amount of maxbonds. 
+# 2) Observe the effect of maxbonds on the expectation value (The statevector backend will give you the reference value). 
+# 3) Observe the effect on runtime of switching to sampling for getting the expectation value. 
+# 4) You can play around with the different Hamiltonians provided in time_evolution.py or define your own Hamiltonians. 
 
 ########################
 # --- Time evolution ---
 ts = []
 maxbonds = [1, 128]
-hamiltonians = ["all_to_all"]
+hamiltonians = ["short_range"]
 
 for ham in hamiltonians:
     for maxbond in maxbonds:

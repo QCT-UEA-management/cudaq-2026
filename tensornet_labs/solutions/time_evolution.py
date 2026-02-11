@@ -1,24 +1,27 @@
 from os import times
 import os
 import numpy as np
-import pynvml
 import time
 import matplotlib.pyplot as plt
 import cudaq
 from cudaq import spin
 from utils import *
 import argparse
+import json
 
 p = argparse.ArgumentParser()
 p.add_argument('-n', '--nqubits', type=int, required=True, help='number of qubits')
 p.add_argument('-m', '--method', type=str, required=True, help='Sets CUDAQ method, e.g. nvidia for state-vector or tensornet-mps.')
 p.add_argument('-ham', '--hamiltonian', type=str, required=True, help='Sets the type of spin-Hamiltonian.')
 p.add_argument('-nst', '--nsteps', type=int, required=True, help='Sets the amount of timesteps.')
+p.add_argument('-mbond', '--maxbond', type=int, required=False, help='CUDAQ tensornet-mps maxbonds parameter.')
+
 args = p.parse_args()
 
 nqubits = args.nqubits
 method = args.method
 hamiltonian = args.hamiltonian
+maxbond = args.maxbond
 
 cudaq.set_target(method)
 
@@ -26,7 +29,7 @@ cudaq.set_target(method)
 # Parameters
 J = 1.0             # Interaction strength
 h = 1.0             # Transverse field
-nsteps = 10         # timesteps
+nsteps = 1         # timesteps
 dt = 0.1            # time
 
 ###
@@ -62,10 +65,11 @@ def time_evolution(nqubits, H, dt, nsteps, method="nvidia"):
     ###
     ### Compute expectations
     ###
+    output = get_expectation(kernel, H, method=method)
+    output["nqubits"] = nqubits
+    return output
 
-    result = get_expectation(kernel, H, method=method)
-    return result
+output = time_evolution(nqubits, H, dt, nsteps)
+output["maxbond"] = maxbond
 
-result = time_evolution(nqubits, H, dt, nsteps)
-
-print(result)
+print(json.dumps(output))
