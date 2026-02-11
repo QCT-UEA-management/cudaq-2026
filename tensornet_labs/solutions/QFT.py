@@ -59,4 +59,4 @@ output = {
     "runtime": float(runtime)
 }
 
-print(json.dumps(output))
+print(json.dumps(output)) # Take care that this is the only printed object, if it is not, json.loads will throw an error. 
