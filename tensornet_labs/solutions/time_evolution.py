@@ -65,7 +65,7 @@ def time_evolution(nqubits, H, dt, nsteps, method="nvidia"):
     output["nqubits"] = nqubits
     return output
 
-output = time_evolution(nqubits, H, dt, nsteps)
+output = time_evolution(nqubits, H, dt, nsteps, method=method)
 output["maxbond"] = maxbond
 
 print(json.dumps(output)) # Take care that this is the only printed object, if it is not, json.loads will throw an error. 
