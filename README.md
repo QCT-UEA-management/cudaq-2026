@@ -3,6 +3,32 @@
 
 This repository contains the hands-on labs and scripts for the **CUDA-Q Hybrid Quantum-Classical Computing** tutorial. These exercises focus on programming heterogeneous architectures using NVIDIA’s open-source platform.
 
+## Instructions to run the labs.
+
+First connect to the cluster:
+
+```bash
+ssh -J user_id@cool.hpc.lrz.de user_id@login.ai.lrz.de
+salloc -p lrz-dgx-a100-40x8-mig --gres=gpu:1 --pty bash
+```
+
+Then start your container using enroot:
+
+```bash
+enroot import docker://nvcr.io/nvidia/quantum/cuda-quantum:cu12-0.13.0
+enroot create nvidia+quantum+cuda-quantum+cu12-0.13.0.sqsh
+enroot start nvidia+quantum+cuda-quantum+cu12-0.13.0
+```
+
+Get the labs one inside the congainer
+
+```bash
+git clone labs
+cd labs
+```
+
+
+
 ## 🔬 Technical Focus
 
 * **Algorithmic Implementation:** Detailed implementation and GPU-accelerated benchmarking of the **Quantum Fourier Transform (QFT)**.
@@ -13,12 +39,20 @@ This repository contains the hands-on labs and scripts for the **CUDA-Q Hybrid Q
 ## 📂 Repository Contents
 
 * **/qft_labs**: Practical tasks focused on quanum fourier transform. 
+* **/cudaq**: Practical tasks based on CUDA-Q official documents.
 * **/tn_labs**: Practical tasks focused on tensor network applications.
 
 
 ## 🎯 Key Takeaway
 
 Participants will learn to develop, optimize, and scale hybrid applications using **CUDA-Q**, specifically tailored for execution on high-performance computing (HPC) environments like LRZ.
+
+
+
+
+
+
+
 
 
 ## About This Training
