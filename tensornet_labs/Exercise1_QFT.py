@@ -1,16 +1,18 @@
 import numpy as np
 import os
 import subprocess
+import json
 
 ts = []
 maxbonds = [1, 128]
 ########################
 # --- Exercises ---
 # Modify the following routine, such that:
-# 1) Observe the influence of using sampling vs. cudaq.get_state() on the run time of different backends. 
+# 1) Compute the fidelity of the states obtained via tensornet-mps and statevector reference.depending on different maxbonds. Make the necessary modifications to the code in Exercise1_QFT.py and QFT.py. 
 
 ########################
 # --- QFT ---
+data = []
 for mb in maxbonds:
     nqubits = 3
     method = "qpp-cpu" # tensornet-mps, nvidia, qpp-cpu
@@ -22,6 +24,7 @@ for mb in maxbonds:
         "QFT.py",
         "--nqubits", f"{nqubits}",
         "--method", f"{method}",
+        "--maxbond", f"{maxbond}",
     ]
     completed = subprocess.run(
         cmd,
@@ -30,13 +33,11 @@ for mb in maxbonds:
         text=True,
         check=True
     )
-    # result: list of printed lines
-    result = completed.stdout.strip().splitlines()
-    #print(result)
-    # assume last printed line is the timing
-    t = float(result[-1])
-    ts.append(t)
 
-    avg = np.mean(ts)
-    print(avg)
+    result = json.loads(completed.stdout)
+    result["statevector"] = np.array(
+    [complex(z["real"], z["imag"]) for z in result["statevector"]],
+    dtype=complex
+)
+    data.append(result)
 

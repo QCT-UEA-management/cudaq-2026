@@ -2,23 +2,6 @@ import cudaq
 from cudaq import spin
 import time
 
-def plot_time_boxplot(time1, time2, title="Time Comparison", y_label="Time [s]",
-                      label1="short range", label2="long range"):
-    plt.figure(figsize=(8,5))
-    
-    # Create boxplot with custom labels
-    plt.boxplot([time1, time2], labels=[label1, label2], patch_artist=True)
-    
-    # Styling
-    plt.ylabel(y_label)
-    plt.title(title)
-    plt.grid(True, linestyle='--', alpha=0.5)
-    
-    # Save the figure
-    plt.savefig("time_boxplot.png", dpi=300)
-    n_qubits
-    plt.show()
-
 def construct_1D_TFIM(n_qubits, J, h):
     H = 0
     for i in range(n_qubits):
@@ -108,4 +91,4 @@ def get_expectation(kernel, H, method="nvidia"):
     expectation = cudaq.observe(kernel, H).expectation()
     t1 = time.perf_counter()
     times.append(t1 - t0)
-    return {"times": times, "exp": expectation}
+    return {"times": times, "expectation": expectation, "method": method}
