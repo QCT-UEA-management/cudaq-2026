@@ -17,8 +17,21 @@ Then start your container using enroot:
 ```bash
 enroot import docker://nvcr.io/nvidia/quantum/cuda-quantum:cu12-0.13.0
 enroot create nvidia+quantum+cuda-quantum+cu12-0.13.0.sqsh
-enroot start nvidia+quantum+cuda-quantum+cu12-0.13.0
+enroot start --root --rw nvidia+quantum+cuda-quantum+cu12-0.13.0
+sudo apt-get update && sudo apt-get install -y gfortran
+python3 -m pip install cudaq-solvers -q
 ```
+
+If we need to install packages inside the container 
+
+```bash
+apt-get update
+apt install python3.12-venv
+curl -LsSf https://astral.sh/uv/install.sh | sh
+source $HOME/.local/bin/env
+source test_venv/bin/activate
+```
+
 
 Get the labs one inside the congainer
 
