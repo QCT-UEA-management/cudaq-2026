@@ -5,11 +5,15 @@ This repository contains the hands-on labs and scripts for the **CUDA-Q Hybrid Q
 
 ## Instructions to run the labs.
 
+scontrol show reservation
+
+
 First connect to the cluster:
 
 ```bash
 ssh -J user_id@cool.hpc.lrz.de user_id@login.ai.lrz.de
-salloc -p lrz-dgx-a100-40x8-mig --gres=gpu:1 --pty bash
+salloc --reservation=qct_training_prep -p lrz-dgx-a100-40x8-mig --qos=mig  --gres=gpu:1
+srun --pty bash
 ```
 
 Then start your container using enroot:
@@ -30,7 +34,7 @@ python -m venv --system-site-packages my_env
 source my_env/bin/activate
 python3 -m pip install cudaq-solvers -q
 python3 -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-python3 -m pip install scikit-learn matplotlib
+#python3 -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
 ```
 
 Go to the work directory
