@@ -4,14 +4,17 @@ import os
 import time
 from typing import List
 import argparse
+import json
 
 p = argparse.ArgumentParser()
 p.add_argument('-n', '--nqubits', type=int, required=True, help='number of qubits')
 p.add_argument('-m', '--method', type=str, required=True, help='Sets CUDAQ method, e.g. nvidia for state-vector or tensornet-mps.')
+p.add_argument('-mbond', '--maxbond', type=int, required=False, help='CUDAQ tensornet-mps maxbonds parameter.')
 args = p.parse_args()
 
 nqubits = args.nqubits
 method = args.method
+maxbond = args.maxbond
 
 cudaq.set_target(method)
 
@@ -42,4 +45,18 @@ kernel = quantum_fourier_transform(state)
 t0 = time.perf_counter()
 state = cudaq.get_state(quantum_fourier_transform, state)
 t1 = time.perf_counter()
-print(t1 - t0)
+
+runtime = t1-t0
+state = np.array(state)
+
+output = {
+    "method": method,
+    "maxbond": maxbond, 
+    "statevector": [
+        {"real": float(z.real), "imag": float(z.imag)}
+        for z in state
+    ],
+    "runtime": float(runtime)
+}
+
+print(json.dumps(output)) # Take care that this is the only printed object, if it is not, json.loads will throw an error. 
