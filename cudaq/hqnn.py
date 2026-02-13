@@ -28,7 +28,7 @@ cudaq.set_target("qpp-cpu")
 #cudaq.set_target("nvidia")
 #device = torch.device("cuda:0")
 
-DATA_DIR = "./data"
+DATA_DIR = "./mnist_dataset"
 
 def prepare_data(target_digits, sample_count, test_size):
     """Load and prepare the MNIST dataset to be used
