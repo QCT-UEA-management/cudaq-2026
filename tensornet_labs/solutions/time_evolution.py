@@ -22,6 +22,7 @@ nqubits = args.nqubits
 method = args.method
 hamiltonian = args.hamiltonian
 maxbond = args.maxbond
+nsteps = args.nsteps
 
 cudaq.set_target(method)
 
@@ -29,7 +30,6 @@ cudaq.set_target(method)
 # Parameters
 J = 1.0             # Interaction strength
 h = 1.0             # Transverse field
-nsteps = 1         # timesteps
 dt = 0.1            # time
 
 ###
@@ -53,9 +53,6 @@ def time_evolution(nqubits, H, dt, nsteps, method="nvidia"):
 
     ########################################
     # --- Construct kernel for timesteps ---
-    if method == "tensornet-mps":
-        for i in range(nsteps):
-            exp_kernel_mps(kernel, nqubits, qreg, H, dt)
     for i in range(nsteps): 
         exp_kernel(kernel, nqubits, qreg, H, dt)
 

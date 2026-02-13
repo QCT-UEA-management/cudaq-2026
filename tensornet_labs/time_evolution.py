@@ -1,7 +1,6 @@
 from os import times
 import os
 import numpy as np
-import pynvml
 import time
 import matplotlib.pyplot as plt
 import cudaq
@@ -15,11 +14,15 @@ p.add_argument('-n', '--nqubits', type=int, required=True, help='number of qubit
 p.add_argument('-m', '--method', type=str, required=True, help='Sets CUDAQ method, e.g. nvidia for state-vector or tensornet-mps.')
 p.add_argument('-ham', '--hamiltonian', type=str, required=True, help='Sets the type of spin-Hamiltonian.')
 p.add_argument('-nst', '--nsteps', type=int, required=True, help='Sets the amount of timesteps.')
+p.add_argument('-mbond', '--maxbond', type=int, required=False, help='CUDAQ tensornet-mps maxbonds parameter.')
+
 args = p.parse_args()
 
 nqubits = args.nqubits
 method = args.method
 hamiltonian = args.hamiltonian
+maxbond = args.maxbond
+nsteps = args.nsteps
 
 cudaq.set_target(method)
 
@@ -27,7 +30,6 @@ cudaq.set_target(method)
 # Parameters
 J = 1.0             # Interaction strength
 h = 1.0             # Transverse field
-nsteps = 10         # timesteps
 dt = 0.1            # time
 
 ###
@@ -43,30 +45,24 @@ if hamiltonian == "all_to_all":
 
 def time_evolution(nqubits, H, dt, nsteps, method="nvidia"):
 
-    ###
-    ### Construct kernel for initial state preparation
-    ###
-
+    ########################################
+    # --- Construct kernel for initial state preparation ---
     kernel = cudaq.make_kernel()
     qreg = kernel.qalloc(nqubits)
     prepare_initial_state(kernel, nqubits, qreg)
 
-    ###
-    ### Construct kernel for timesteps
-    ###
-    if method == "tensornet-mps":
-        for i in range(nsteps):
-            exp_kernel_mps(kernel, nqubits, qreg, H, dt)
+    ########################################
+    # --- Construct kernel for timesteps ---
     for i in range(nsteps): 
         exp_kernel(kernel, nqubits, qreg, H, dt)
 
-    ###
-    ### Compute expectations
-    ###
+    ################################################################
+    # --- compute expectation and return other benchmark metrics ---
+    output = get_expectation(kernel, H, method=method)
+    output["nqubits"] = nqubits
+    return output
 
-    result = get_expectation(kernel, H, method=method)
-    return result
+output = time_evolution(nqubits, H, dt, nsteps, method=method)
+output["maxbond"] = maxbond
 
-result = time_evolution(nqubits, H, dt, nsteps)
-
-print(result)
+print(json.dumps(output)) # Take care that this is the only printed object, if it is not, json.loads will throw an error. 
