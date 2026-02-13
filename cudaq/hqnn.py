@@ -2,23 +2,25 @@
 
 import cudaq
 from cudaq import spin
-
 import matplotlib.pyplot as plt
-
 import numpy as np
-
 import torch
 from torch.autograd import Function
 from torchvision import datasets, transforms
 import torch.optim as optim
 import torch.nn as nn
 import torchvision
-
 from sklearn.model_selection import train_test_split
-
 torch.manual_seed(22)
 cudaq.set_random_seed(44)
 
+
+'''
+💡 Before starting download the data set required 
+for this exercise using the following command in 
+the terminal:
+python3 -c "from torchvision import datasets; datasets.MNIST('./data', train=True, download=True); datasets.MNIST('./data', train=False, download=True); print('MNIST downloaded to ./mnist_dataset')"
+'''
 
 # Set CUDAQ and PyTorch to run on either CPU or GPU.
 

@@ -14,6 +14,7 @@ salloc --reservation=qct_training_prep -p lrz-dgx-a100-40x8-mig --time=02:00:00 
 srun --pty bash
 ```
 
+
 Then start your container using enroot:
 
 ```bash
