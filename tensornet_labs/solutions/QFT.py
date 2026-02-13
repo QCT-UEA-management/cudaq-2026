@@ -1,6 +1,5 @@
 import cudaq
 import numpy as np
-import os
 import time
 from typing import List
 import argparse
@@ -40,6 +39,7 @@ def quantum_fourier_transform(input_state: List[int]):
             angle = (2 * np.pi) / (2**(j - i + 1))
             cr1(angle, [qubits[j]], qubits[i])
 
+np.random.seed(0)
 state = np.random.randint(0, 2, nqubits).tolist()
 kernel = quantum_fourier_transform(state)
 t0 = time.perf_counter()
