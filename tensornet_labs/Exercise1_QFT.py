@@ -40,4 +40,7 @@ for mb in maxbonds:
     dtype=complex
 )
     data.append(result)
+    
+for i in data:
+    print(i)
 

@@ -17,14 +17,14 @@ import utils
 
 ########################
 # --- Time evolution ---
-maxbonds = [1, 128]
+maxbonds = [1]
 hamiltonian = "short_range" # Options are short_range, long_range, all_to_all
-nqubits = 5
+nqubits = 15
 
 ######################################
 # --- Run reference time evolution ---
 method = "qpp-cpu" # Options are tensornet-mps, nvidia, qpp-cpu
-nsteps = 1
+nsteps = 10
 env = None
 
 cmd = [
