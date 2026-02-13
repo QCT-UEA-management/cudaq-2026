@@ -2,6 +2,9 @@ import cudaq
 import numpy as np
 from typing import Callable
 
+cudaq.set_target("nvidia")  # or "nvidia"
+
+
 # 1. Your QFT from earlier (or the IQFT from your example)
 @cudaq.kernel
 def qft_kernel(qubits: cudaq.qview):
@@ -55,7 +58,7 @@ def multi_qubit_unitary(q: cudaq.qview):
     t(q[1])
 
 if __name__ == "__main__":
-    t_bits = 4
+    t_bits = 10
     n_bits = 2 # Scaling to 2 state qubits
     
     print(f"Running QPE with {t_bits} counting bits...")

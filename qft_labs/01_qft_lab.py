@@ -27,7 +27,7 @@ def Uk_kernel(init_state: cudaq.State, k: int):
         cr1(angle, [q[m]], q[k])
 
 # --- Choose backend
-cudaq.set_target("nvidia")  # or "qpp-cpu"
+cudaq.set_target("qpp-cpu")  # or "nvidia"
 
 # --- Input and target
 input_state = [1, 1, 0, 0]
