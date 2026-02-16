@@ -5,20 +5,23 @@ This repository contains the hands-on labs and scripts for the **CUDA-Q Hybrid Q
 
 ## Instructions to run the labs.
 
-First connect to the cluster and download the materials:
+First connect to the cluster and get the repo with the materials:
 
 ```bash
 ssh -J <username>@cool.hpc.lrz.de <username>@login.ai.lrz.de
-git clone repo
+git clone https://gitlab.com/qlab-qct/cudaq-lab.git
+```
+
+To allocate your GPU resources and start an interactive session, run the following commands in your terminal:
+
+```bash
 salloc --reservation=qct_training_prep -p lrz-dgx-a100-40x8-mig --time=02:00:00 --qos=mig  --gres=gpu:1
 srun --pty bash
 ```
 
-
-Then start your container using enroot:
+Then start your container using enroot and return to the home directory:
 
 ```bash
-# enroot import docker://nvcr.io/nvidia/quantum/cuda-quantum:cu12-0.13.0 # ignore this command
 enroot create ~/cuda-q-training/nvidia+quantum+cuda-quantum+cu12-0.13.0.sqsh
 enroot start --root --rw nvidia+quantum+cuda-quantum+cu12-0.13.0
 cd 
@@ -37,11 +40,10 @@ python3 -m pip install torch torchvision --index-url https://download.pytorch.or
 python3 -m pip install scikit-learn
 ```
 
-Go to the work directory
+Move to the lab directory
 
 ```bash
-cd
-cd cuda-q-2026
+cd ~/cudaq-lab
 ```
 
 
