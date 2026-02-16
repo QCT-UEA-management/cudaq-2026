@@ -16,13 +16,11 @@ cudaq.set_random_seed(44)
 
 
 '''
-💡 Before starting download the data set required 
-for this exercise using the following command in 
-the terminal:
-python3 -c "from torchvision import datasets; datasets.MNIST('./data', train=True, download=True); datasets.MNIST('./data', train=False, download=True); print('MNIST downloaded to ./mnist_dataset')"
+💡 Before starting, please download the data set required:
+python3 -c "import os; from torchvision import datasets; root=os.path.join(os.getcwd(),'mnist_dataset'); datasets.MNIST(root, train=True, download=True); datasets.MNIST(root, train=False, download=True); print(f'MNIST downloaded to {root}')"
 '''
 
-# Set CUDAQ and PyTorch to run on either CPU or GPU.
+# Set CUDAQ and PyTorch to run on CPU.
 
 device = torch.device('cpu')
 cudaq.set_target("qpp-cpu")

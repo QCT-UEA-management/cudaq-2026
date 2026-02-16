@@ -27,12 +27,14 @@ cd
 Install external packets inside the container:
 
 ```bash
-sudo apt-get update && sudo apt-get install -y gfortran
+sudo apt-get update
+sudo apt-get install -y gfortran
 sudo apt install python3.12-venv
 python -m venv --system-site-packages my_env
 source my_env/bin/activate
 python3 -m pip install cudaq-solvers -q
 python3 -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+python3 -m pip install scikit-learn
 ```
 
 Go to the work directory
