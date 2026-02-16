@@ -56,8 +56,8 @@ cd ~/cudaq-lab
 
 For the materials in the folder `cudaq` you can also check this links:
 
-https://github.com/NVIDIA/cuda-q-academic/blob/main/chemistry-simulations/adapt_vqe.ipynb
-https://nvidia.github.io/cuda-quantum/latest/applications/python/hybrid_quantum_neural_networks.html
+- https://github.com/NVIDIA/cuda-q-academic/blob/main/chemistry-simulations/adapt_vqe.ipynb
+- https://nvidia.github.io/cuda-quantum/latest/applications/python/hybrid_quantum_neural_networks.html
 
 ## 🎯 Key Takeaway
 
