@@ -32,17 +32,13 @@ def qft(init_state: cudaq.State):
     for k in range(n):
         apply_Uk(qubits, k)
 
-    # Final bit-reversal (standard QFT convention)
-    for i in range(n // 2):
-        swap(qubits[i], qubits[n - i - 1])
-
 
 if __name__ == "__main__":
     # Select execution backend
     cudaq.set_target("qpp-cpu")  # or "nvidia"
 
     # Example input basis state
-    input_state = [0, 1, 1]
+    input_state = [1, 0, 0]
 
     # Prepare the initial state in a separate kernel
     init_state = cudaq.get_state(prepare_basis_state, input_state)

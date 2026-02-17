@@ -42,7 +42,6 @@ You will modify small parts of the script and observe how the estimated phase ch
 *Hint:* The T gate contributes a phase of $1/8$ **only when applied to $|1\rangle$**.
 
 
-
 ## Activity B — Modifying the unitary
 
 **Goal:** See how different unitaries change the estimated phase.
@@ -58,7 +57,6 @@ You will modify small parts of the script and observe how the estimated phase ch
 * Is the total phase additive across qubits?
 * Does QPE measure a *local* phase or a *global* eigenphase?
 * Why must the prepared state be an eigenstate of the unitary?
-
 
 
 ## Key takeaway

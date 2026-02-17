@@ -13,8 +13,8 @@ This lab studies a single Quantum Fourier Transform block `U_k`:
 ## Activity B — Predict and test one amplitude
 Choose one basis output bitstring and predict (qualitatively) whether it should pick up a phase and why. Confirm with the printed amplitudes.
 
-## Activity C - Execute on CPU instead of GPU 
-Select a different backend to execute the circuit by modifying the line `cudaq.set_target("nvidia")` and replacing the argument with `"qpp-cpu"`. Re-run the script using this CPU-based simulator and verify that the circuit diagram and output amplitudes remain the same.
+## Activity C - Execute on GPU instead of CPU 
+Select a different backend to execute the circuit by modifying the line `cudaq.set_target("qpp-cpu")` and replacing the argument with `"nvidia"`. Re-run the script using this GPU-based simulator and verify that the circuit diagram and output amplitudes remain the same.
 
 
 # Useful Documentation

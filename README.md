@@ -68,6 +68,7 @@ Participants will learn to develop hybrid applications using **CUDA-Q**, specifi
 
 We welcome questions, feedback, and contributions. Feel free to reach out to us via email:
 
-- 📧 Esperanza Cuenca Gomez — [ecuencagomez@nvidia.com](mailto:ecuencagomez@nvidia.com) 
+- 📧 Esperanza Cuenca Gomez — [Luigi.Iapichino@lrz.de](mailto:Luigi.Iapichino@lrz.de) 
 - 📧 Mario Hernandez Vera — [Mario.HernandezVera@lrz.de](mailto:Mario.HernandezVera@lrz.de)  
 - 📧 Tobias Bauer — [Tobias.Bauer@lrz.de](mailto:Tobias.Bauer@lrz.de)
+- 📧 Luigi Iapichino — [ecuencagomez@nvidia.com](mailto:ecuencagomez@nvidia.com)

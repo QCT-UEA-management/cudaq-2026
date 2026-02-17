@@ -48,7 +48,7 @@ if __name__ == "__main__":
     # Define number of qubits in register A. 
     # In this implementation, register B where the initial 
     # eigenfunciton is encoded has one qubit. 
-    t = 8  #  bits of precision
+    t = 3  #  bits of precision
     
     # Run the simulation
     result = cudaq.sample(qpe, t, test_phase, shots_count = 10)

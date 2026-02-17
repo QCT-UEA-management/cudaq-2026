@@ -24,7 +24,7 @@ $$
 
 ---
 
-## Activity A — Resolution sweep (main exercise)
+## Activity A — Resolution Sweep
 
 **Goal:** Show how increasing the number of precision qubits improves phase accuracy.
 
@@ -53,7 +53,7 @@ $$
 *Hint:* With `t` precision qubits, the estimate is constrained to multiples of $1/2^t$.
 
 
----
+
 
 ## Activity B — Confidence vs precision (shots experiment)
 
