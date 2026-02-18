@@ -16,7 +16,7 @@ git clone https://gitlab.com/qlab-qct/cudaq-lab.git
 Allocate GPU resources and start an interactive session:
 
 ```bash
-salloc --reservation=qct_training -p lrz-dgx-a100-40x8-mig --time=02:00:00 --qos=mig  --gres=gpu:1
+salloc --reservation=qct_training -p lrz-dgx-a100-40x8-mig --time=00:30:00 --qos=mig  --gres=gpu:1
 srun --pty bash
 ```
 
